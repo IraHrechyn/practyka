@@ -1,0 +1,284 @@
+<main class="page-shell">
+  <header class="hero">
+    <nav class="topbar">
+      <div class="brand">
+        <div class="brand__icon material-symbols-outlined">analytics</div>
+        <div>
+          <h1>Smart Data Analyzer</h1>
+          <p>Upload, analyze, and visualize datasets in one clean workflow.</p>
+        </div>
+      </div>
+      <div class="topbar__links">
+        <a href="#upload">Upload</a>
+        <a href="#preview">Preview</a>
+        <a href="#results">Results</a>
+      </div>
+    </nav>
+
+    <section class="hero__content">
+      <div>
+        <span class="badge">Modern analytics workspace</span>
+        <h2>Professional dashboard for dataset exploration and machine learning</h2>
+        <p>
+          Built for fast iteration: upload files, inspect schema, configure analysis, and review
+          metrics with interactive visuals.
+        </p>
+      </div>
+      <app-ui-card title="Session status" subtitle="Real-time workflow progress">
+        <div class="status-panel">
+          <div class="status-panel__row">
+            <span>Current stage</span>
+            <strong>{{ processingStage }}</strong>
+          </div>
+          <div class="status-panel__row">
+            <span>Dataset loaded</span>
+            <strong>{{ hasPreview ? 'Yes' : 'No' }}</strong>
+          </div>
+          <div class="status-panel__row">
+            <span>Analysis ready</span>
+            <strong>{{ hasResults ? 'Completed' : 'Pending' }}</strong>
+          </div>
+        </div>
+      </app-ui-card>
+    </section>
+  </header>
+
+  <section class="dashboard-grid">
+    <app-ui-card id="upload" title="Upload Dataset" subtitle="Drag and drop CSV or XLSX files">
+      <div
+        class="upload-zone"
+        [class.upload-zone--active]="isDragging"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave()"
+        (drop)="onDrop($event)"
+      >
+        <div class="upload-zone__icon material-symbols-outlined">cloud_upload</div>
+        <h3>Drop your dataset here</h3>
+        <p>Supported formats: CSV, XLSX. Make sure the file includes column headers.</p>
+        <label class="upload-zone__button" title="Choose a dataset file from your device">
+          <span class="material-symbols-outlined">attach_file</span>
+          Choose file
+          <input type="file" accept=".csv,.xlsx,.xls" (change)="onFileSelected($event)" hidden />
+        </label>
+        <button
+          class="primary-button"
+          (click)="upload()"
+          [disabled]="loading"
+          title="Upload the selected file to preview your dataset"
+        >
+          <span class="material-symbols-outlined">upload</span>
+          Upload Dataset
+        </button>
+      </div>
+
+      <div class="status-strip" *ngIf="selectedFile">
+        <span class="material-symbols-outlined">description</span>
+        <div>
+          <strong>{{ selectedFile.name }}</strong>
+          <small>{{ selectedFile.size / 1024 | number: '1.0-0' }} KB</small>
+        </div>
+      </div>
+
+      <div class="notification notification--success fade-in" *ngIf="successMessage">
+        <span class="material-symbols-outlined">check_circle</span>
+        {{ successMessage }}
+      </div>
+      <div class="notification notification--error fade-in" *ngIf="error">
+        <span class="material-symbols-outlined">error</span>
+        {{ error }}
+      </div>
+
+      <div class="loading-overlay fade-in" *ngIf="loading">
+        <div class="spinner"></div>
+        <span>{{ processingStage }}</span>
+      </div>
+    </app-ui-card>
+
+    <app-ui-card title="Quick Start Guide" subtitle="Follow these steps to get reliable results">
+      <app-how-to-use></app-how-to-use>
+    </app-ui-card>
+  </section>
+
+  <section class="content-grid">
+    <app-ui-card
+      id="preview"
+      title="Data Preview"
+      subtitle="First rows, schema, and column types"
+      class="content-grid__main"
+    >
+      <div class="summary-bar" *ngIf="hasPreview; else previewEmpty">
+        <div>
+          <strong>{{ previewData?.row_count }}</strong>
+          <span>rows sampled</span>
+        </div>
+        <div>
+          <strong>{{ previewData?.duplicate_count }}</strong>
+          <span>duplicates</span>
+        </div>
+        <div>
+          <strong>{{ previewData?.numeric_columns?.length }}</strong>
+          <span>numeric columns</span>
+        </div>
+        <div>
+          <strong>{{ previewData?.categorical_columns?.length }}</strong>
+          <span>categorical columns</span>
+        </div>
+      </div>
+
+      <app-data-preview-table
+        [columns]="tableColumns"
+        [rows]="previewRows"
+        [numericColumns]="previewNumericColumns"
+      ></app-data-preview-table>
+
+      <ng-template #previewEmpty>
+        <div class="empty-state empty-state--large">
+          <span class="material-symbols-outlined">database_upload</span>
+          <h3>No dataset uploaded yet</h3>
+          <p>Upload a file to inspect its structure and prepare the analysis settings.</p>
+        </div>
+      </ng-template>
+    </app-ui-card>
+
+    <app-ui-card title="Analysis Configuration" subtitle="Choose your task and run the pipeline">
+      <div class="config-form">
+        <label title="Auto detects the most suitable ML task from your data">
+          Analysis type
+          <select [(ngModel)]="analysisType" (ngModelChange)="onAnalysisTypeChange()">
+            <option value="auto">Auto</option>
+            <option value="classification">Classification</option>
+            <option value="regression">Regression</option>
+            <option value="clustering">Clustering</option>
+          </select>
+        </label>
+
+        <label title="Choose target for supervised learning tasks">
+          Target column
+          <select [(ngModel)]="targetColumn" (ngModelChange)="onTargetColumnChange()">
+            <option value="">Not selected</option>
+            <option *ngFor="let col of tableColumns" [value]="col">{{ col }}</option>
+          </select>
+        </label>
+
+        <label title="Optional: specify a model name manually">
+          Model override
+          <select [(ngModel)]="modelName">
+            <option value="">Auto select model</option>
+            <option *ngFor="let model of availableModelOptions" [value]="model">{{ model }}</option>
+          </select>
+        </label>
+
+        <button
+          class="primary-button primary-button--wide"
+          (click)="analyze()"
+          [disabled]="loading || !hasPreview"
+          title="Run preprocessing, machine learning, and build analytics outputs"
+        >
+          <span class="material-symbols-outlined">play_arrow</span>
+          Run Analysis
+        </button>
+      </div>
+    </app-ui-card>
+  </section>
+
+  <section id="results" class="results-stack fade-in">
+    <app-ui-card
+      *ngIf="hasResults; else resultsEmpty"
+      title="Analysis Results"
+      subtitle="Metrics, recommendations, charts, and feature importance"
+    >
+      <div class="results-head">
+        <div>
+          <span class="badge badge--soft">{{ analysisResult?.task_type }}</span>
+          <h3>{{ analysisResult?.selected_model }}</h3>
+        </div>
+        <div class="recommendations" *ngIf="analysisResult?.recommendations?.length">
+          <span class="material-symbols-outlined">auto_awesome</span>
+          <ul>
+            <li *ngFor="let recommendation of analysisResult?.recommendations">
+              {{ recommendation }}
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="metrics-grid">
+        <app-metric-card
+          *ngFor="let metric of metricsList"
+          [label]="metric.label"
+          [value]="metric.value"
+          [hint]="metric.hint"
+        ></app-metric-card>
+      </div>
+
+      <div class="chart-grid">
+        <app-ui-card
+          *ngFor="let chart of histogramCharts"
+          [title]="chart.title + ' distribution'"
+          subtitle="Responsive histogram"
+        >
+          <canvas baseChart [data]="chart.data" [type]="'bar'"></canvas>
+        </app-ui-card>
+
+        <app-ui-card *ngIf="scatterChartData" title="Scatter Plot" subtitle="Feature relationship">
+          <canvas baseChart [data]="scatterChartData" [type]="'scatter'"></canvas>
+        </app-ui-card>
+      </div>
+
+      <div class="results-two-column">
+        <app-ui-card
+          title="Correlation Heatmap"
+          subtitle="Colored matrix for numeric feature relationships"
+        >
+          <div class="heatmap" *ngIf="correlationColumns.length; else noHeatmap">
+            <div class="heatmap__corner"></div>
+            <div class="heatmap__label" *ngFor="let col of correlationColumns" [title]="col">{{ col }}</div>
+            <ng-container *ngFor="let row of correlationColumns">
+              <div class="heatmap__label heatmap__label--row" [title]="row">{{ row }}</div>
+              <div
+                class="heatmap__cell"
+                *ngFor="let col of correlationColumns"
+                [style]="correlationCellStyle(correlationCellValue(row, col))"
+              >
+                {{ correlationCellValue(row, col) | number: '1.2-2' }}
+              </div>
+            </ng-container>
+          </div>
+          <ng-template #noHeatmap>
+            <div class="empty-state">Not enough numeric columns for a heatmap.</div>
+          </ng-template>
+        </app-ui-card>
+
+        <app-ui-card title="Feature Importance" subtitle="Top weighted features from the model">
+          <div class="importance-list" *ngIf="analysisResult?.feature_importance?.length; else noFeatureImportance">
+            <div class="importance-row" *ngFor="let feature of analysisResult?.feature_importance">
+              <div class="importance-row__head">
+                <span [title]="feature.feature">{{ feature.feature }}</span>
+                <strong>{{ feature.importance | number: '1.3-3' }}</strong>
+              </div>
+              <div class="importance-row__track">
+                <div
+                  class="importance-row__fill"
+                  [style.width.%]="featureImportanceWidth(feature.importance)"
+                ></div>
+              </div>
+            </div>
+          </div>
+          <ng-template #noFeatureImportance>
+            <div class="empty-state">Feature importance is not available for this model.</div>
+          </ng-template>
+        </app-ui-card>
+      </div>
+    </app-ui-card>
+
+    <ng-template #resultsEmpty>
+      <app-ui-card title="Results" subtitle="Run the analysis to populate this dashboard">
+        <div class="empty-state empty-state--large">
+          <span class="material-symbols-outlined">monitoring</span>
+          <h3>Analysis output will appear here</h3>
+          <p>Metrics, charts, recommendations, and feature importance are shown after execution.</p>
+        </div>
+      </app-ui-card>
+    </ng-template>
+  </section>
+</main>

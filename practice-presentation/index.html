@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Підсумки виробничої практики</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero__bg-shape hero__bg-shape--a"></div>
+      <div class="hero__bg-shape hero__bg-shape--b"></div>
+      <div class="hero__bg-shape hero__bg-shape--c"></div>
+
+      <nav class="hero__nav reveal">
+        <a href="#about">Про практику</a>
+        <a href="#tasks">Індивідуальні завдання</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#science">Наукова робота</a>
+        <a href="#misc">Різне</a>
+      </nav>
+
+      <div class="hero__layout">
+        <div class="hero__content reveal">
+          <p class="tag">Звіт-презентація</p>
+          <h1>Підсумки проходження виробничої практики</h1>
+          <div class="hero__author">
+            <p>студентки</p>
+            <p>І-го курсу ОР «Магістр» групи КНМ-11</p>
+            <p>факультету математики та інформатики</p>
+            <p>спеціальності 122 «Комп’ютерні науки»</p>
+            <p><b>Гречин Ірини Василівни</b></p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="about" class="card reveal">
+        <h2>Про практику</h2>
+        <p class="subtitle">Коротко про місце проходження практики, терміни та команду.</p>
+
+        <div class="company-box">
+          <img
+            src="./assets/company-logo.png"
+            alt="Логотип компанії PwC"
+          />
+          <div>
+            <h3>База практики: ТОВ “ПрайсуотерхаусКуперс”</h3>
+            <p>м. Львів, вул. Шевченка, 111а</p>
+          </div>
+        </div>
+
+        <div class="facts-list">
+          <div class="fact-row">
+            <span class="fact-label">Термін практики</span>
+            <span class="fact-value">з 16 березня до 24 квітня 2026 року</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Виробнича база</span>
+            <span class="fact-value"
+              >ТОВ “ПрайсуотерхаусКуперс”, вул. Шевченка, 111а, Львів, Львівська область, 79000</span
+            >
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Робоче місце</span>
+            <span class="fact-value">Відділ Assurance</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Керівник від бази</span>
+            <span class="fact-value">Огородник Вікторія</span>
+          </div>
+          <div class="fact-row">
+            <span class="fact-label">Склад групи</span>
+            <span class="fact-value">Огородник Вікторія, Махлей Марта</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="courses" class="card reveal">
+        <h2>Додаткове навчання під час практики</h2>
+        <p class="subtitle">
+          Під час проходження практики я пройшла два профільні курси та отримала сертифікати.
+        </p>
+
+        <div class="cert-grid">
+          <article class="cert-card">
+            <h3>Курс з Power BI</h3>
+            <p>
+              Вивчено побудову інтерактивних дашбордів, роботу з візуалізаціями, моделювання даних
+              та підготовку аналітичних звітів.
+            </p>
+            <figure class="cert-shot shot" data-category="cert" data-caption="Сертифікат: Complete Introduction to Microsoft Power BI&#10;&#10;Платформа: Udemy&#10;&#10;Напрям: Power BI, аналітичні дашборди&#10;&#10;Результат: підтверджено проходження курсу">
+              <img
+                src="./assets/cert-powerbi.png"
+                alt="Сертифікат Power BI"
+              />
+              <figcaption>Сертифікат Udemy: Microsoft Power BI</figcaption>
+            </figure>
+            <a
+              class="cert-link"
+              href="./certificates/PowerBI_certificate.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Переглянути сертифікат (PDF)</a
+            >
+          </article>
+
+          <article class="cert-card">
+            <h3>Курс з Python</h3>
+            <p>
+              Поглиблено знання Python для обробки даних, автоматизації задач, написання чистого
+              коду та практичного застосування в data analytics.
+            </p>
+            <figure class="cert-shot shot" data-category="cert" data-caption="Сертифікат: Python for Data Science&#10;&#10;Платформа: Udemy&#10;&#10;Напрям: Python для data analysis&#10;&#10;Результат: підтверджено проходження курсу">
+              <img
+                src="./assets/cert-python.png"
+                alt="Сертифікат Python"
+              />
+              <figcaption>Сертифікат Udemy: Python for Data Science</figcaption>
+            </figure>
+            <a
+              class="cert-link"
+              href="./certificates/python_certificate.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Переглянути сертифікат (PDF)</a
+            >
+          </article>
+        </div>
+      </section>
+
+      <section id="tasks" class="card reveal">
+        <h2>Індивідуальні завдання (програмний продукт)</h2>
+        <p class="subtitle">
+          У цьому розділі показано, що саме було розроблено, які технології використано, як працює
+          алгоритм і як перевірялась працездатність системи.
+        </p>
+
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="tab-goal">Тема і цілі</button>
+          <button class="tab-btn" data-tab="tab-tech">Технології</button>
+          <button class="tab-btn" data-tab="tab-algo">Алгоритм</button>
+          <button class="tab-btn" data-tab="tab-validation">Апробація</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-goal">
+          <article class="panel">
+            <h3>Тема і ціль проєкту</h3>
+            <p>
+              Розроблено веб-застосунок <b>Smart Data Analyzer</b> для автоматизованого аналізу
+              даних. Користувач завантажує CSV/XLSX, обирає параметри аналізу, після чого система
+              виконує підготовку даних, запускає ML-модель і показує результат у метриках та
+              графіках.
+            </p>
+            <h4>Де застосовується</h4>
+            <ul>
+              <li>Навчальні кейси з data analytics і machine learning.</li>
+              <li>Базовий аналіз HR, продажів, фінансових або операційних датасетів.</li>
+              <li>Швидка перевірка гіпотез без ручної підготовки даних.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="tab-panel" id="tab-tech">
+          <article class="panel">
+            <h3>Мови, засоби і технічні вимоги</h3>
+            <ul>
+              <li><b>Frontend:</b> Angular, TypeScript, Chart.js.</li>
+              <li><b>Backend:</b> Python, FastAPI, pandas, scikit-learn.</li>
+              <li><b>Формати даних:</b> CSV, XLSX.</li>
+              <li><b>Запуск:</b> Python 3.11+ та Node.js 18+.</li>
+              <li><b>Архітектура:</b> розділення на frontend/backend модулі.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="tab-panel" id="tab-algo">
+          <article class="panel">
+            <h3>Алгоритм роботи системи (простими словами)</h3>
+            <div class="scheme">
+              <div class="scheme__step">1. Завантаження файлу</div>
+              <div class="scheme__arrow">→</div>
+              <div class="scheme__step">2. Попередній перегляд</div>
+              <div class="scheme__arrow">→</div>
+              <div class="scheme__step">3. Preprocessing</div>
+              <div class="scheme__arrow">→</div>
+              <div class="scheme__step">4. Навчання моделі</div>
+              <div class="scheme__arrow">→</div>
+              <div class="scheme__step">5. Метрики + графіки</div>
+            </div>
+            <p class="note">
+              Система автоматично визначає тип задачі (класифікація/регресія/кластеризація) або
+              використовує обраний користувачем режим.
+            </p>
+          </article>
+        </div>
+
+        <div class="tab-panel" id="tab-validation">
+          <article class="panel">
+            <h3>Апробація (перевірка результатів)</h3>
+            <ul>
+              <li>Протестовано завантаження різних датасетів у форматах CSV/XLSX.</li>
+              <li>Перевірено коректність роботи AutoML та ручного вибору моделей.</li>
+              <li>Перевірено вивід метрик: accuracy, MSE, RMSE, silhouette score.</li>
+              <li>Проведено візуальну перевірку графіків і таблиць у UI.</li>
+              <li>Виправлено проблеми рендерингу, логіки вибору моделі та продуктивності.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="gallery" class="card reveal">
+        <h2>Скріншоти та фотоархів</h2>
+        <div class="gallery-spacer" aria-hidden="true"></div>
+
+        <div class="filter-buttons">
+          <button class="filter-btn active" data-filter="all">Усі</button>
+          <button class="filter-btn" data-filter="ui">UI</button>
+          <button class="filter-btn" data-filter="config">Налаштування</button>
+          <button class="filter-btn" data-filter="results">Результати</button>
+        </div>
+
+        <div class="gallery">
+          <figure class="shot" data-category="ui" data-caption="Головна сторінка застосунку&#10;&#10;Що тут: титульний блок, навігація і структура презентації&#10;&#10;Для чого: швидкий вхід у розділи звіту">
+            <img src="./assets/screen-home.png" alt="Головна сторінка" />
+            <figcaption>
+              <b>Головна сторінка.</b> Титульний блок презентації з навігацією по розділах і коротким
+              описом практики.
+            </figcaption>
+          </figure>
+          <figure class="shot" data-category="ui" data-caption="Блок попереднього перегляду даних&#10;&#10;Що тут: таблиця, типи колонок, коротка статистика&#10;&#10;Для чого: перевірити дані перед запуском аналізу">
+            <img src="./assets/screen-preview.png" alt="Data Preview" />
+            <figcaption>
+              <b>Data Preview.</b> Відображаються перші рядки датасету, типи колонок і базова інформація
+              про структуру даних.
+            </figcaption>
+          </figure>
+          <figure
+            class="shot"
+            data-category="config"
+            data-caption="Вибір Analysis type&#10;&#10;Auto: система сама обирає тип задачі за target&#10;&#10;Classification: прогноз категорії/класу (наприклад 0/1)&#10;&#10;Regression: прогноз числа (наприклад зарплати)&#10;&#10;Clustering: групування схожих записів без target"
+          >
+            <img src="./assets/screen-analysis-type.png" alt="Analysis Type" />
+            <figcaption>
+              <b>Analysis type.</b> Вибір типу задачі: Auto, Classification, Regression або Clustering.
+            </figcaption>
+          </figure>
+          <figure
+            class="shot"
+            data-category="config"
+            data-caption="Вибір Target column&#10;&#10;Що це: колонка, яку модель має передбачити&#10;&#10;Як працює: інші колонки стають ознаками-підказками&#10;&#10;Якщо target числовий: запускається Regression&#10;&#10;Якщо target категоріальний: запускається Classification&#10;&#10;Якщо target не обрано: можна виконувати Clustering"
+          >
+            <img src="./assets/screen-target-column.png" alt="Target column" />
+            <figcaption>
+              <b>Target column.</b> Колонка, яку модель повинна передбачити (для класифікації або
+              регресії).
+            </figcaption>
+          </figure>
+          <figure
+            class="shot"
+            data-category="config"
+            data-caption="Model override для Regression&#10;&#10;Що робить ця опція: дозволяє вручну обрати модель для прогнозу числового значення (наприклад salary).&#10;&#10;Linear Regression&#10;• Принцип: будує лінійну формулу прогнозу.&#10;• Плюси: дуже швидка, проста для пояснення, добре підходить як базова модель.&#10;• Коли обирати: коли зв’язок між ознаками і target близький до лінійного.&#10;&#10;Decision Tree Regressor&#10;• Принцип: робить послідовні if-else розбиття і прогнозує за правилами дерева.&#10;• Плюси: краще ловить складні та нелінійні залежності.&#10;• Ризик: може перенавчатися на невеликих або шумних даних.&#10;&#10;Головна різниця&#10;• Linear Regression = проста лінійна модель.&#10;• Decision Tree Regressor = гнучка модель із правилами (часто точніша на складних даних)."
+          >
+            <img src="./assets/screen-regression-models.png" alt="Regression models" />
+            <figcaption>
+              <b>Model override (Regression).</b> Ручний вибір моделі для числового прогнозування:
+              Linear Regression або Decision Tree Regressor.
+            </figcaption>
+          </figure>
+          <figure
+            class="shot"
+            data-category="config"
+            data-caption="Model override для Classification&#10;&#10;Що робить ця опція: дозволяє вручну обрати модель для прогнозу класу/категорії (наприклад will_leave = 0/1).&#10;&#10;Logistic Regression&#10;• Принцип: рахує ймовірність класу через лінійну комбінацію ознак.&#10;• Плюси: швидка, стабільна, легко інтерпретувати результат.&#10;• Коли обирати: коли потрібен зрозумілий базовий результат.&#10;&#10;Random Forest Classifier&#10;• Принцип: ансамбль багатьох дерев рішень, які голосують за фінальний клас.&#10;• Плюси: часто дає вищу точність на складніших даних.&#10;• Мінус: важча модель і менш проста для інтерпретації.&#10;&#10;Головна різниця&#10;• Logistic Regression = простіша та швидша.&#10;• Random Forest = потужніша для складних патернів, але важча."
+          >
+            <img src="./assets/screen-classification-models.png" alt="Classification models" />
+            <figcaption>
+              <b>Model override (Classification).</b> Ручний вибір моделі для категоріального прогнозу:
+              Logistic Regression або Random Forest Classifier.
+            </figcaption>
+          </figure>
+          <figure class="shot" data-category="results" data-caption="Результати після запуску аналізу&#10;&#10;Що показує цей екран:&#10;• Назву обраної моделі (яка саме виконувала прогноз).&#10;• Ключові метрики якості (наприклад MSE, RMSE або Accuracy залежно від типу задачі).">
+            <img src="./assets/screen-results-top.png" alt="Results top" />
+            <figcaption>
+              <b>Метрики</b> Після запуску аналізу система показує обрану модель,
+              ключові метрики та практичні рекомендації.
+            </figcaption>
+          </figure>
+          <figure class="shot" data-category="results" data-caption="Графіки розподілу і scatter plot&#10;&#10;1) Гістограми (age, salary, experience_years, will_leave)&#10;Що показують: скільки записів потрапляє в кожен інтервал значень (розподіл даних).&#10;Для чого потрібні:&#10;• побачити, де зосереджена основна частина даних;&#10;• виявити перекоси (наприклад дуже багато 0 і мало 1);&#10;• знайти потенційні аномалії та крайні значення.&#10;&#10;2) Scatter plot&#10;Що показує: взаємозв’язок між двома числовими ознаками; кожна точка — окремий запис.&#10;Для чого потрібний:&#10;• перевірити, чи є залежність між ознаками;&#10;• побачити кластери або групи схожих точок;&#10;• виявити аномальні точки, які вибиваються із загальної картини.">
+            <img src="./assets/screen-charts.png" alt="Charts" />
+            <figcaption>
+              <b>Графіки.</b> Гістограми показують розподіли ознак, а scatter plot — зв’язок між
+              числовими колонками.
+            </figcaption>
+          </figure>
+          <figure class="shot" data-category="results" data-caption="Heatmap і Feature Importance&#10;&#10;1) Correlation Heatmap&#10;Що показує: силу та напрям зв’язку між числовими ознаками (від -1 до +1).&#10;Як читати:&#10;• значення близьке до +1 — сильний прямий зв’язок;&#10;• близьке до -1 — сильний обернений зв’язок;&#10;• близьке до 0 — слабкий або відсутній зв’язок.&#10;Для чого потрібна: щоб зрозуміти, які ознаки взаємопов’язані і як це може впливати на модель.&#10;&#10;2) Feature Importance&#10;Що показує: внесок кожної ознаки у фінальний прогноз моделі.&#10;Для чого потрібна:&#10;• визначити найважливіші фактори;&#10;• пояснити результат користувачу простими словами;&#10;• прибрати менш корисні ознаки під час подальшого покращення моделі.">
+            <img src="./assets/screen-heatmap-importance.png" alt="Heatmap and importance" />
+            <figcaption>
+              <b>Heatmap + Feature Importance.</b> Теплова карта показує кореляції, а діаграма важливості
+              ознак пояснює, які параметри найбільше впливають на результат.
+            </figcaption>
+          </figure>
+        </div>
+
+      </section>
+
+      <section id="science" class="card reveal">
+        <h2>Участь у виробничій та науковій роботі підрозділу</h2>
+        <p class="subtitle">
+          Розділ показує, як практична розробка поєднувалась із дослідницькою складовою.
+        </p>
+        <div class="grid two">
+          <article class="panel">
+            <h3>Виробнича робота</h3>
+            <ul>
+              <li>Реалізація модулів frontend і backend у єдиній системі.</li>
+              <li>Інтеграція API, обробка помилок та поліпшення UX.</li>
+              <li>Оптимізація обчислень для швидшої обробки даних.</li>
+              <li>Оформлення результатів у форматі, зручному для користувача.</li>
+            </ul>
+          </article>
+          <article class="panel">
+            <h3>Науково-дослідна складова</h3>
+            <ul>
+              <li>Порівняння ML-підходів для різних типів задач.</li>
+              <li>Оцінка якості моделей через стандартизовані метрики.</li>
+              <li>Аналіз впливу ознак через feature importance.</li>
+              <li>Підготовка матеріалів, пов’язаних з кваліфікаційною роботою.</li>
+            </ul>
+          </article>
+        </div>
+
+      </section>
+
+      <section id="misc" class="card reveal">
+        <h2>Висновки по практиці</h2>
+        <p class="subtitle">
+          Підсумок виконаної роботи та отриманих результатів під час проходження виробничої практики.
+        </p>
+        <article class="panel">
+          <p>
+            У результаті проходження виробничої практики було отримано цінні практичні знання та суттєво поглиблено професійні навички у сфері інформаційних технологій, аналізу даних і розробки програмних рішень. Під час практики успішно пройдено два профільні курси, виконано практичні завдання та розроблено програмний продукт, що дозволило закріпити теоретичні знання на практиці. Отриманий досвід сприяв професійному розвитку, підвищенню технічної компетентності та підготовці до подальшої діяльності у сфері ІТ та дата-аналітики.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <div class="modal" id="preview-modal" aria-hidden="true">
+      <div class="modal__content">
+        <button class="modal__close" id="modal-close" aria-label="Закрити">×</button>
+        <div class="modal__layout">
+          <img id="modal-image" src="" alt="Перегляд скріншота" />
+          <aside class="modal__caption-wrap">
+            <p id="modal-caption"></p>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>© 2026 Підсумки виробничої практики. Підготовлено у форматі веб-презентації.</p>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
